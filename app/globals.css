@@ -24,3 +24,101 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.star-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: background-position, opacity, transform;
+}
+
+.star-layer-1 {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.95), transparent),
+    radial-gradient(2px 2px at 160px 90px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 320px 150px, rgba(180,220,255,0.9), transparent),
+    radial-gradient(2px 2px at 500px 60px, rgba(255,255,255,0.85), transparent),
+    radial-gradient(2px 2px at 700px 180px, rgba(180,220,255,0.85), transparent);
+  background-size: 800px 320px;
+  opacity: 0.55;
+  animation: starsMoveUp 20s linear infinite;
+}
+
+.star-layer-2 {
+  background-image:
+    radial-gradient(1.5px 1.5px at 60px 40px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 220px 220px, rgba(200,230,255,0.8), transparent),
+    radial-gradient(1.5px 1.5px at 420px 120px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 620px 260px, rgba(180,220,255,0.75), transparent);
+  background-size: 950px 400px;
+  opacity: 0.32;
+  animation: starsMoveDown 28s linear infinite;
+}
+
+.star-layer-3 {
+  background-image:
+    radial-gradient(3px 3px at 120px 100px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(3px 3px at 380px 240px, rgba(170,210,255,0.24), transparent),
+    radial-gradient(3px 3px at 720px 160px, rgba(255,255,255,0.2), transparent);
+  background-size: 1100px 500px;
+  opacity: 0.24;
+  animation: starsTwinkle 5s ease-in-out infinite;
+}
+
+@keyframes starsMoveUp {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -320px;
+  }
+}
+
+@keyframes starsMoveDown {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 320px;
+  }
+}
+
+@keyframes starsTwinkle {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.04);
+  }
+}
+@keyframes starsMoveUp {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -300px;
+  }
+}
+
+@keyframes starsMoveDown {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 300px;
+  }
+}
+
+@keyframes starsTwinkle {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.03);
+  }
+}
